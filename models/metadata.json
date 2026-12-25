@@ -1,0 +1,105 @@
+{
+  "best_model": "xgboost",
+  "best_params": {
+    "clf__subsample": 0.7,
+    "clf__n_estimators": 200,
+    "clf__min_child_weight": 3,
+    "clf__max_depth": 2,
+    "clf__learning_rate": 0.05,
+    "clf__colsample_bytree": 0.8
+  },
+  "best_tree_model": "xgboost",
+  "n_train": 5634,
+  "n_test": 1409,
+  "threshold": 0.5,
+  "cv": [
+    {
+      "model": "logistic_regression",
+      "stage": "baseline",
+      "cv_roc_auc_mean": 0.845993938597194,
+      "cv_roc_auc_std": 0.012393895200642933,
+      "cv_f1_mean": 0.6282495532217147,
+      "cv_f1_std": 0.023137004537882363
+    },
+    {
+      "model": "logistic_regression",
+      "stage": "tuned",
+      "params": {
+        "clf__C": 10.0
+      },
+      "cv_roc_auc_mean": 0.8462258479748301,
+      "cv_roc_auc_std": 0.012708111616996346,
+      "cv_f1_mean": 0.6273698693594851,
+      "cv_f1_std": 0.023949272105304446
+    },
+    {
+      "model": "random_forest",
+      "stage": "baseline",
+      "cv_roc_auc_mean": 0.8227031449388089,
+      "cv_roc_auc_std": 0.011700126518232353,
+      "cv_f1_mean": 0.608751874728545,
+      "cv_f1_std": 0.02387182154406236
+    },
+    {
+      "model": "random_forest",
+      "stage": "tuned",
+      "params": {
+        "clf__n_estimators": 200,
+        "clf__min_samples_leaf": 10,
+        "clf__max_features": 0.3,
+        "clf__max_depth": 8
+      },
+      "cv_roc_auc_mean": 0.8482657338323729,
+      "cv_roc_auc_std": 0.010182106313478963,
+      "cv_f1_mean": 0.6337708936907502,
+      "cv_f1_std": 0.01970619860018689
+    },
+    {
+      "model": "xgboost",
+      "stage": "baseline",
+      "cv_roc_auc_mean": 0.8441925870389376,
+      "cv_roc_auc_std": 0.010390218136460782,
+      "cv_f1_mean": 0.6341784319086033,
+      "cv_f1_std": 0.011581027786859804
+    },
+    {
+      "model": "xgboost",
+      "stage": "tuned",
+      "params": {
+        "clf__subsample": 0.7,
+        "clf__n_estimators": 200,
+        "clf__min_child_weight": 3,
+        "clf__max_depth": 2,
+        "clf__learning_rate": 0.05,
+        "clf__colsample_bytree": 0.8
+      },
+      "cv_roc_auc_mean": 0.8501681261910232,
+      "cv_roc_auc_std": 0.011655963053855963,
+      "cv_f1_mean": 0.6362559702051614,
+      "cv_f1_std": 0.023204848761462702
+    }
+  ],
+  "test": {
+    "logistic_regression": {
+      "test_roc_auc": 0.8407992973210364,
+      "test_f1": 0.6129707112970711,
+      "test_precision": 0.5034364261168385,
+      "test_recall": 0.7834224598930482,
+      "test_accuracy": 0.7374024130589071
+    },
+    "random_forest": {
+      "test_roc_auc": 0.8449017024464593,
+      "test_f1": 0.6389776357827476,
+      "test_precision": 0.5309734513274337,
+      "test_recall": 0.8021390374331551,
+      "test_accuracy": 0.759403832505323
+    },
+    "xgboost": {
+      "test_roc_auc": 0.845649590534501,
+      "test_f1": 0.6222684703433923,
+      "test_precision": 0.5093696763202725,
+      "test_recall": 0.7994652406417112,
+      "test_accuracy": 0.7423704755145494
+    }
+  }
+}

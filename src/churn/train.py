@@ -178,7 +178,10 @@ def main() -> None:
                 for p in shap_plots(pipe, X_test, img_dir, row["model"], reports):
                     mlflow.log_artifact(str(p), artifact_path="shap")
                 mlflow.log_artifact(str(reports / "shap_importance.csv"), artifact_path="shap")
-            mlflow.sklearn.log_model(pipe, name="model", input_example=X_test.head(3))
+            # MLflow 3.x defaults to skops, which rejects numpy dtypes inside the
+            # ColumnTransformer/XGBoost objects; cloudpickle round-trips them fine.
+            mlflow.sklearn.log_model(pipe, name="model", input_example=X_test.head(3),
+                                     serialization_format="cloudpickle")
         print(f"[test]     {row['model']}: {short(tm)}")
         if row is best:
             final_pipe = pipe

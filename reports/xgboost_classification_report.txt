@@ -1,0 +1,12 @@
+              precision    recall  f1-score   support
+
+        stay       0.91      0.72      0.80      1035
+       churn       0.51      0.80      0.62       374
+
+    accuracy                           0.74      1409
+   macro avg       0.71      0.76      0.71      1409
+weighted avg       0.80      0.74      0.76      1409
+
+confusion matrix [[TN FP] [FN TP]]:
+[[747 288]
+ [ 75 299]]
