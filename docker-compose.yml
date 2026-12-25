@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    image: churn-prediction-service:latest
+    container_name: churn-api
+    ports:
+      - "8010:8000"
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+[project]
+name = "churn-prediction-service"
+version = "1.0.0"
+description = "Telco customer churn prediction: sklearn/XGBoost training with MLflow + SHAP, served by FastAPI"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
